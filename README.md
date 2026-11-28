@@ -38,7 +38,7 @@ El tema y el idioma se guardan en `localStorage` (claves `theme` y `lang`).
 
 ## Antes de publicar
 
-En `index.html` reemplaza `https://didier-cahun.vercel.app` por tu dominio real en `canonical`,
+En `index.html` reemplaza `https://portafolio-one-pied-11.vercel.app` por tu dominio real en `canonical`,
 `og:url`, `og:image` y `twitter:image` (Open Graph exige URL absolutas).
 
 ## Desplegar en Vercel

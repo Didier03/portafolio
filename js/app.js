@@ -193,8 +193,19 @@
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
     });
     renderSteps(); renderExp(); renderItems('#sec', t.sec, SEC_ICONS); renderItems('#ai', t.ai, AI_ICONS);
-    renderCode(); updateThemeLabel();
+    renderCode(); updateThemeLabel(); applyMessages();
     if (persist) save('lang', state.lang);
+  }
+
+  /* ---------- Mensajes predefinidos (correo y WhatsApp) ---------- */
+  function applyMessages() {
+    var m = T().msg;
+    $$('[data-msg]').forEach(function (a) {
+      var base = a.getAttribute('href').split('?')[0];
+      a.setAttribute('href', a.getAttribute('data-msg') === 'wa'
+        ? base + '?text=' + encodeURIComponent(m.body)
+        : base + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body));
+    });
   }
 
   /* ---------- Tema ---------- */
@@ -231,7 +242,7 @@
   function setupCopy() {
     var btn = $('#copy-btn'), label = $('#copy-label'), live = $('#live');
     btn.addEventListener('click', function () {
-      var email = $('#mail').getAttribute('href').replace(/^mailto:/, '');
+      var email = $('#mail').getAttribute('href').replace(/^mailto:/, '').split('?')[0];
       copyText(email).then(function () {
         var t = T();
         btn.classList.add('copied'); label.textContent = t.copied; live.textContent = t.copiedLive;

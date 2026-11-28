@@ -5,6 +5,7 @@
    - es / en: todos los textos por idioma.
    - code: líneas de los dos archivos del stack. %0..%6 se sustituyen
        por los comentarios de es.gComment / en.gComment.
+   msg: mensaje que se rellena al abrir el correo (asunto + cuerpo) o WhatsApp.
    Los enlaces de contacto están en index.html (sección #contacto).
    ============================================================ */
 window.CONTENT = {
@@ -39,6 +40,7 @@ window.CONTENT = {
       title: 'Didier Cahun · Senior Mobile Developer',
       description: 'Didier Cahun, Senior Mobile Developer en Mérida, México. Apps móviles seguras y escalables para banca: Android, iOS, Kotlin Multiplatform y Flutter.'
     },
+    msg: { subject: 'Quiero empezar un proyecto contigo', body: 'Hola Didier, vi tu portafolio y me gustaría empezar un proyecto contigo. ¿Podemos platicar?' },
     skip: 'Saltar al contacto', navLabel: 'Secciones', nav1: 'Concepto', nav2: 'Stack', nav3: 'Experiencia', nav4: 'Contacto',
     langLabel: 'Idioma', toLight: 'Cambiar a tema claro', toDark: 'Cambiar a tema oscuro', cta: 'Escríbeme',
     heroOver: 'Senior Mobile Developer · Mérida, México',
@@ -91,6 +93,7 @@ window.CONTENT = {
       title: 'Didier Cahun · Senior Mobile Developer',
       description: 'Didier Cahun, Senior Mobile Developer in Mérida, Mexico. Secure, scalable mobile apps for banking: Android, iOS, Kotlin Multiplatform and Flutter.'
     },
+    msg: { subject: "I'd like to start a project with you", body: "Hi Didier, I saw your portfolio and I'd like to start a project with you. Can we talk?" },
     skip: 'Skip to contact', navLabel: 'Sections', nav1: 'Concept', nav2: 'Stack', nav3: 'Experience', nav4: 'Contact',
     langLabel: 'Language', toLight: 'Switch to light theme', toDark: 'Switch to dark theme', cta: 'Email me',
     heroOver: 'Senior Mobile Developer · Mérida, Mexico',

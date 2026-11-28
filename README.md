@@ -32,6 +32,7 @@ Todo está en `js/content.js`:
 
 Los enlaces de contacto (correo, WhatsApp, teléfono, LinkedIn, GitHub) están en `index.html`, sección `#contacto`.
 El botón «Copiar correo» toma el correo del enlace `mailto:` principal.
+El mensaje que aparece escrito al abrir el correo o WhatsApp está en `msg` de `content.js` (uno por idioma).
 
 El tema y el idioma se guardan en `localStorage` (claves `theme` y `lang`).
 

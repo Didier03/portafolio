@@ -27,7 +27,7 @@ Todo está en `js/content.js`:
   Edita `start` y `end` (texto libre, p. ej. `'03/2023'`). `end: null` muestra «Actual» / «Present».
 - **Textos:** bloques `es` y `en`. Mantén las mismas claves en ambos idiomas.
 - **Experiencia, seguridad e IA:** listas `exp`, `sec`, `ai` dentro de cada idioma.
-- **Stack (build.gradle / pubspec.yaml):** `code.gradle` y `code.pub`. `%0`…`%6` se reemplazan por los comentarios de `gComment`.
+- **Stack (build.gradle / pubspec.yaml):** `code.gradle` y `code.pub`. `%0`…`%9` se reemplazan por los comentarios de `gComment`.
 - **Certificaciones:** `certs`.
 
 Los enlaces de contacto (correo, WhatsApp, teléfono, LinkedIn, GitHub) están en `index.html`, sección `#contacto`.

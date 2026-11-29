@@ -144,7 +144,8 @@
     });
     box.setAttribute('aria-label', isG ? t.codeG : t.codeP);
     $('#term-cmd').textContent = isG ? '$ ./gradlew build' : '$ flutter pub get';
-    $('#term-ok').textContent = isG ? t.okG : t.okP;
+    var n = src.filter(function (l) { return l.indexOf('implementation(') > -1; }).length;
+    $('#term-ok').textContent = isG ? t.okG.replace('{n}', n) : t.okP;
     $$('.ctab').forEach(function (b) {
       var on = b.getAttribute('data-file') === state.file;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);

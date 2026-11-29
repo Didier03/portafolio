@@ -3,36 +3,44 @@
    - experience: fechas de cada commit (mismo orden que es.exp / en.exp).
        start / end son texto libre. end: null => "Actual" / "Present".
    - es / en: todos los textos por idioma.
-   - code: líneas de los dos archivos del stack. %0..%6 se sustituyen
-       por los comentarios de es.gComment / en.gComment.
+   - code: líneas de los dos archivos del stack. %0..%9 se sustituyen
+       por los comentarios de es.gComment / en.gComment. {n} en okG = nº de dependencias.
    msg: mensaje que se rellena al abrir el correo (asunto + cuerpo) o WhatsApp.
    Los enlaces de contacto están en index.html (sección #contacto).
    ============================================================ */
 window.CONTENT = {
   experience: [
-    { hash: '7c2e91a', start: '[MM/AAAA]', end: null },
-    { hash: '4b81d0f', start: '[MM/AAAA]', end: '[MM/AAAA]' },
-    { hash: 'e09a3c5', start: '[MM/AAAA]', end: '[MM/AAAA]' },
-    { hash: '19fd6e2', start: '[MM/AAAA]', end: '[MM/AAAA]' }
+    { hash: '7c2e91a', start: '11/2026', end: null },          // Banco Dondé
+    { hash: '4b81d0f', start: '11/2026', end: null },          // Dacodes · Infonavit
+    { hash: 'e09a3c5', start: '04/2025', end: '10/2026' },     // Fundación Rafael Dondé
+    { hash: '19fd6e2', start: '01/2023', end: '04/2025' }      // Grupo Sisprovisa · 3Code
   ],
   certs: ['AWS Cloud Practitioner', 'Fortinet Cybersecurity', 'Scrum Fundamentals'],
   code: {
     gradle: [
       '%0', 'plugins {', '    kotlin("multiplatform")', '    id("com.android.application")', '}', '',
-      'dependencies {', '    %1',
+      'dependencies {',
+      '    %1',
       '    implementation("lang:kotlin")', '    implementation("lang:swift")', '    implementation("lang:java")', '    implementation("lang:dart")', '',
       '    %2',
-      '    implementation("org.jetbrains:kotlin-multiplatform")', '    implementation("dev.flutter:flutter")', '    implementation("androidx.compose:jetpack-compose")', '    implementation("apple:swiftui")', '',
+      '    implementation("org.jetbrains:kotlin-multiplatform")', '    implementation("net:ktor")         %9', '    implementation("kotlinx:coroutines-flow")', '    implementation("kotlinx:serialization")', '',
       '    %3',
-      '    implementation("di:hilt")          %5', '    implementation("net:ktor")         %6', '    implementation("kotlinx:coroutines-flow")', '',
+      '    implementation("androidx.compose:jetpack-compose")', '    implementation("di:hilt")          %8', '    implementation("androidx:room")', '    implementation("androidx:biometric")', '    implementation("android:keystore")', '',
       '    %4',
+      '    implementation("apple:swiftui")', '    implementation("apple:combine")', '    implementation("apple:swift-concurrency")', '    implementation("apple:core-data")', '    implementation("apple:keychain")', '    implementation("apple:local-authentication")', '',
+      '    %5',
+      '    implementation("arch:clean-architecture")', '    implementation("arch:mvvm")', '    implementation("arch:dependency-injection")', '    implementation("test:junit-xctest")', '',
+      '    %6',
+      '    implementation("dev.flutter:flutter")', '',
+      '    %7',
       '    implementation("google:firebase")', '    implementation("shopify:mobile-sdk")', '    implementation("huawei:hms")', '    implementation("amazon:aws")',
       '}'
     ],
     pub: [
       '# didier.cahun — pubspec.yaml', 'name: didier_cahun', 'description: %P', '',
       'environment:', '  sdk: dart', '',
-      'dependencies:', '  flutter:', '    sdk: flutter', '  firebase_core: any', '  shopify: any', '  huawei_hms: any', '  aws: any'
+      'dependencies:', '  flutter:', '    sdk: flutter', '  firebase_core: any', '  shopify: any', '  huawei_hms: any', '  aws: any',
+      '  flutter_secure_storage: any', '  local_auth: any'
     ]
   },
   es: {
@@ -55,12 +63,12 @@ window.CONTENT = {
       { tab: 'Núcleo', title: 'Ábrelo: la lógica es una sola.', body: 'Con Kotlin Multiplatform comparto dominio, datos y seguridad, y mantengo la UI nativa. Con Flutter comparto también la interfaz. Elijo según el producto, no según la moda.', tags: ['Kotlin Multiplatform', 'Flutter', 'Ktor'] }
     ],
     stackTitle: 'Mis dependencias.', stackLead: 'Lo que uso a diario, declarado como lo leería un build. Cambia de archivo para ver el lado Flutter.', fileLabel: 'Archivo',
-    gComment: ['// didier.cahun — stack', '// Lenguajes', '// Multiplataforma y UI', '// Arquitectura', '// Servicios', '// o Koin', '// o Retrofit'],
+    gComment: ['// didier.cahun — stack', '// Lenguajes', '// Núcleo compartido (KMP)', '// Android', '// iOS', '// Arquitectura (ambas plataformas)', '// Flutter', '// Servicios', '// o Koin', '// o Retrofit'],
     pubDesc: '"Flutter + Dart en producción"',
     codeG: 'Archivo build.gradle.kts con el stack', codeP: 'Archivo pubspec.yaml con el stack de Flutter',
-    okG: 'BUILD SUCCESSFUL · 15 dependencias resueltas', okP: 'Got dependencies!',
+    okG: 'BUILD SUCCESSFUL · {n} dependencias resueltas', okP: 'Got dependencies!',
     expOver: 'Experiencia', expTitle: 'Historial de commits.', expLead: 'Lo más reciente arriba. Proyectos descritos en general, sin datos confidenciales.',
-    present: 'Actual',
+    present: 'Presente',
     exp: [
       { org: 'Banco Dondé', type: 'feat(banca):', title: 'SDK bancario y banca corporativa', body: 'Desarrollo de un SDK bancario reutilizable y de la banca corporativa móvil, con soporte multi-token y multiempresa.', tags: ['SDK', 'Multi-token', 'Multiempresa'] },
       { org: 'Dacodes · Infonavit', type: 'feat(android):', title: 'App Android a gran escala', body: 'Desarrollo y mantenimiento de una app Android de alcance nacional, con foco en estabilidad, rendimiento y entregas continuas.', tags: ['Android', 'Kotlin', 'Gran escala'] },
@@ -108,10 +116,10 @@ window.CONTENT = {
       { tab: 'Core', title: 'Open it: there is only one logic.', body: 'With Kotlin Multiplatform I share domain, data and security while keeping native UI. With Flutter I share the UI too. I pick by product, not by trend.', tags: ['Kotlin Multiplatform', 'Flutter', 'Ktor'] }
     ],
     stackTitle: 'My dependencies.', stackLead: 'What I use every day, declared the way a build would read it. Switch files to see the Flutter side.', fileLabel: 'File',
-    gComment: ['// didier.cahun — stack', '// Languages', '// Cross-platform & UI', '// Architecture', '// Services', '// or Koin', '// or Retrofit'],
+    gComment: ['// didier.cahun — stack', '// Languages', '// Shared core (KMP)', '// Android', '// iOS', '// Architecture (both platforms)', '// Flutter', '// Services', '// or Koin', '// or Retrofit'],
     pubDesc: '"Flutter + Dart in production"',
     codeG: 'build.gradle.kts file listing the stack', codeP: 'pubspec.yaml file listing the Flutter stack',
-    okG: 'BUILD SUCCESSFUL · 15 dependencies resolved', okP: 'Got dependencies!',
+    okG: 'BUILD SUCCESSFUL · {n} dependencies resolved', okP: 'Got dependencies!',
     expOver: 'Experience', expTitle: 'Commit history.', expLead: 'Most recent first. Projects described in general terms, no confidential data.',
     present: 'Present',
     exp: [
